@@ -32,20 +32,6 @@
       "guidebook.role.title.wathe:killer": "无坚不摧",
       "guidebook.role.description.wathe:killer": "对世界充满恶意，想让世界上所有不理解自己的人全部消失。他们唯一的任务就是杀死魔女岛上所有非杀手阵营的乘客。\n\n也许他们的童年过的并不美好...",
 
-
-  "guidebook.role.noellesroles:brainwasher": "洗脑师",
-  "guidebook.role.title.noellesroles:brainwasher": "蛊惑心智",
-  "guidebook.role.description.noellesroles:brainwasher": "对于洗脑师来说，洗脑玩家成为杀手的一员一直都是他孜孜不倦的目标。\n\n毕竟，比起杀掉好人，他更倾向于让他们也加入自己的一员",
-  "guidebook.role.noellesroles:goddess": "圣母",
-  "guidebook.role.title.noellesroles:goddess": "仁慈拯救者",
-  "guidebook.role.description.noellesroles:goddess": "圣母有一颗怜悯之心，她知道任何杀手的形成都是有原因所在，她利用自己的救赎之能，对杀手进行拯救\n\n当玩家被圣母拯救的时候，杀手会变成好人，并得到一把左轮手枪以便保全自己的安全",
-
-
-
-
-
-
-
   "guidebook.role.noellesroles:tiny": "矮子",
       "guidebook.role.title.noellesroles:tiny": "我只是个宝宝...",
       "guidebook.role.description.noellesroles:tiny": "注意注意!游戏内的身高已被映射为您现实中的身高。\n\n是的，你现在变的矮小了，认命吧，傻瓜。",
@@ -61,13 +47,6 @@
   "guidebook.role.noellesroles:feather": "轻灵",
       "guidebook.role.title.noellesroles:feather": "轻盈的脚步",
       "guidebook.role.description.noellesroles:feather": "轻灵掌握了空气动力学的艺术，并远离他人。\n\n轻灵不会与其他玩家发生碰撞，并且会缓慢下落。\n这种独特的能力允许轻灵从火车侧面掉落，并且仍然有时间自救。",
-
-  "guidebook.role.noellesroles:necromancer": "死灵法师",
-      "guidebook.role.title.noellesroles:necromancer": "暗黑巫师",
-      "guidebook.role.description.noellesroles:necromancer": "死灵法师毕生都在修炼暗黑魔法，他成功钻研出了让死者复生并操纵他们为自己效力的能力。\n\n死灵法师每 %13$s 分钟可与尸体交互一次，然后将其复活为杀手。复活乘客的身份将从所有已启用的杀手阵营中随机选择，但不会再次随机为死灵法师。",
-  "guidebook.role.noellesroles:avaricious": "扒手",
-      "guidebook.role.title.noellesroles:avaricious": "贪婪的杀人犯",
-      "guidebook.role.description.noellesroles:avaricious": "扒手本质上是杀手同伙。\n虽然他的商店与其他杀手的商店完全一致，但是获取金币的唯一途径是在其他乘客附近活动。\"金币\" 会每分钟偷取一次。\n\n扒手会根据周围 %11$s 个方块半径内的乘客数量获得金币，每名符合条件的乘客提供 %12$s 金币。",
   "guidebook.role.noellesroles:magnate": "富豪",
   "guidebook.role.title.noellesroles:magnate": "有钱人的象征",
   "guidebook.role.description.noellesroles:magnate": "富豪拥有着比其他人更多的收入，这能使得他们能快速积攒财富购买他们所需的物品。",
@@ -87,13 +66,6 @@
   "guidebook.role.title.noellesroles:dual_personality": "精神分裂",
   "guidebook.role.description.noellesroles:dual_personality": "有时候，也许是精神上的压力，也许是自己的扭曲，但是双重人格就这么如此的降临\n\n另一个自己总是扮演着不同的角色，但是无论是哪个自己，都已决意要处理掉所有的人\n\n当双重人格遇害并且没有保护他们的武器的时候，他们本身就会成为杀人武器\n\n双重人格受到伤害后，人格会真正意义上的分裂出来，形成两个存活的玩家，并进入“双活时刻”\n\n双活时刻期间，两个人格都会获得一把匕首和撬棍，并且解锁全能透视\n\n虽然分裂的人格只能存活可怜的一小段时间，但是他们可以通过杀死别人来延长\n\n当所有人被杀死殆尽后，双重人格将取得最终的胜利",
 
-
-
-
-
-
-
-
   "guidebook.role.harpysimpleroles:poisoner": "毒师",
   "guidebook.role.title.harpysimpleroles:poisoner": "精湛的毒理学家",
   "guidebook.role.description.harpysimpleroles:poisoner": "对于毒药的掌握得心应手，可以利用高效的毒药使其快速暴毙。",
@@ -107,7 +79,6 @@
   "guidebook.role.title.harpysimpleroles:attendant": "典狱长的好帮手",
   "guidebook.role.description.harpysimpleroles:attendant": "拥有一把能够使用三次的玻璃钥匙，打开任意的门，使用次数到了以后自动损坏，在关键时刻发挥作用。",
 
-
   "guidebook.role.northernlights:diviner": "占卜师",
       "guidebook.role.title.northernlights:diviner": "知晓真理",
       "guidebook.role.description.northernlights:diviner": "",
@@ -120,5 +91,4 @@
   "guidebook.role.northernlights:medium": "天秤",
       "guidebook.role.title.northernlights:medium": "灵魂召唤师",
       "guidebook.role.description.northernlights:medium": ""
-
 }

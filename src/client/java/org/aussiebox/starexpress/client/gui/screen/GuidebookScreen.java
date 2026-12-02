@@ -320,7 +320,9 @@ public class GuidebookScreen extends BaseOwoScreen<FlowLayout> {
                 AvariciousConstants.guidebookMaxDistance(),
                 AvariciousConstants.guidebookPayoutPerPlayer(),
                 NecromancerConstants.guidebookReviveCooldownMinutes(),
-                AllergicConstants.guidebookInstinctDurationSeconds()
+                AllergicConstants.guidebookInstinctDurationSeconds(),
+                // 保留旧 %13$s 的整数分钟和 %14$s 的过敏透视时长。新指南用 %15$s 读取完整冷却秒数，避免把 2 分 30 秒截成 2 分钟。
+                NecromancerConstants.guidebookReviveCooldownSeconds()
         );
     }
 
