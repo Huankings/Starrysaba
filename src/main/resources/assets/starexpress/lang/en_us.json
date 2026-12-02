@@ -41,9 +41,6 @@
   "guidebook.role.noellesroles:violator": "Violator",
       "guidebook.role.title.noellesroles:violator": "The Rule Breaker",
       "guidebook.role.description.noellesroles:violator": "They never follow the rules of Witch Island, and this time, they broke one more rule: they can jump on the train.\n\nNobody knows how they broke the rules, nor what rule they might break next...",
-  "guidebook.role.noellesroles:muzzler": "Muzzler",
-      "guidebook.role.title.noellesroles:muzzler": "The Silent Reaper",
-      "guidebook.role.description.noellesroles:muzzler": "The Muzzler is yet another killer who happens to be armed to the teeth with duct tape.\nI'm not even kidding.\n\nFor 75 coins, the Muzzler can purchase tape, and use said tape to silence one player.\n\nIf a silenced player remains outside for %9$s seconds, they will die due to lack of air flow.\n\nRemoving the tape from a silenced player can be done by clicking them %10$s times, but each time may take some mood from the silenced player- if their mood drops to 0 because of this, they may die to the pain inflicted upon them.",
 
   "guidebook.role.noellesroles:jester": "Jester",
       "guidebook.role.title.noellesroles:jester": "The Exiled Trickster",

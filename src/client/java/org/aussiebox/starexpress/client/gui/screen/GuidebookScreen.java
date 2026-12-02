@@ -282,28 +282,7 @@ public class GuidebookScreen extends BaseOwoScreen<FlowLayout> {
             roleCredits.text(roleCredits.text().copy().append(Component.literal(" (")).withStyle(Style.EMPTY.withItalic(false)).append(Component.translatable("guidebook.role.creator")).append(roleCreators.get(roleID)).append(")"));
         }
 
-        roleDescription.text(Component.translatable(
-                "guidebook.role.description." + roleID,
-
-                Component.translatable("guidebook.parameter.setting"),
-                // 星界使者已搬到 NoellesRoles，这里通过 getter 运行时读取 NoellesRoles 当前常量，避免绿皮书继续依赖 Starry 旧配置。
-                StarstruckConstants.guidebookAbilityCooldownSeconds(),
-                StarstruckConstants.guidebookAbilityDurationSeconds(),
-                // 过敏患者也已迁移到 NoellesRoles，概率与持续时间统一读取迁移后的词条常量。
-                AllergicConstants.guidebookTotalChance(),
-                AllergicConstants.guidebookNothingChance(),
-                AllergicConstants.guidebookInstinctChance(),
-                AllergicConstants.guidebookShieldChance(),
-                AllergicConstants.guidebookPoisonChance(),
-                // 静语者同样已搬到 NoellesRoles，说明文本只读取 NoellesRoles 的职业常量。
-                MuzzlerConstants.guidebookSuffocationSeconds(),
-                MuzzlerConstants.guidebookTapeTearCheckCount(),
-                // 扒手和死灵法师已从 StupidExpress 搬到 NoellesRoles，绿皮书同步读取搬运后的职业常量。
-                AvariciousConstants.guidebookMaxDistance(),
-                AvariciousConstants.guidebookPayoutPerPlayer(),
-                NecromancerConstants.guidebookReviveCooldownMinutes(),
-                AllergicConstants.guidebookInstinctDurationSeconds()
-        ));
+        roleDescription.text(createRoleDescription(roleID));
 
         if (Objects.equals(roleID, "noellesroles:starstruck")) {
             if (StarstruckConstants.guidebookTaskReducesCooldown()) {
@@ -315,6 +294,34 @@ public class GuidebookScreen extends BaseOwoScreen<FlowLayout> {
         }
 
         this.displayedEntryButton = newButton;
+    }
+
+    private static Component createRoleDescription(String roleId) {
+        String key = "guidebook.role.description." + roleId;
+        // 静语者文案和当前能力数值都由 NoellesRoles 提供，独立于旧指南书的共用占位表。
+        if (roleId.equals("noellesroles:muzzler")) {
+            return Component.translatable(key, MuzzlerConstants.guidebookDescriptionArguments());
+        }
+        return Component.translatable(key,
+                Component.translatable("guidebook.parameter.setting"),
+                // 星界使者已搬到 NoellesRoles，这里通过 getter 运行时读取 NoellesRoles 当前常量，避免绿皮书继续依赖 Starry 旧配置。
+                StarstruckConstants.guidebookAbilityCooldownSeconds(),
+                StarstruckConstants.guidebookAbilityDurationSeconds(),
+                // 过敏患者也已迁移到 NoellesRoles，概率与持续时间统一读取迁移后的词条常量。
+                AllergicConstants.guidebookTotalChance(),
+                AllergicConstants.guidebookNothingChance(),
+                AllergicConstants.guidebookInstinctChance(),
+                AllergicConstants.guidebookShieldChance(),
+                AllergicConstants.guidebookPoisonChance(),
+                // 保留旧静语者的占位位置，后续职业和词条的本地化索引仍从原位置读取。
+                null,
+                null,
+                // 扒手和死灵法师已从 StupidExpress 搬到 NoellesRoles，绿皮书同步读取搬运后的职业常量。
+                AvariciousConstants.guidebookMaxDistance(),
+                AvariciousConstants.guidebookPayoutPerPlayer(),
+                NecromancerConstants.guidebookReviveCooldownMinutes(),
+                AllergicConstants.guidebookInstinctDurationSeconds()
+        );
     }
 
     public void openToEntry(String roleID) {
