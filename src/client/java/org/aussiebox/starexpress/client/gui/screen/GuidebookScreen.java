@@ -27,6 +27,7 @@ import org.agmas.harpymodloader.modifiers.Modifier;
 import org.agmas.noellesroles.roles.avaricious.AvariciousConstants;
 import org.agmas.noellesroles.modifiers.allergic.AllergicConstants;
 import org.agmas.noellesroles.roles.muzzler.MuzzlerConstants;
+import org.agmas.noellesroles.roles.professor.ProfessorConstants;
 import org.agmas.noellesroles.roles.necromancer.NecromancerConstants;
 import org.agmas.noellesroles.roles.starstruck.StarstruckConstants;
 import org.aussiebox.starexpress.StarryExpress;
@@ -298,6 +299,10 @@ public class GuidebookScreen extends BaseOwoScreen<FlowLayout> {
 
     private static Component createRoleDescription(String roleId) {
         String key = "guidebook.role.description." + roleId;
+        // 教授时长、距离和冷却与 NoellesRoles 的实际玩法配置保持一致。
+        if (roleId.equals("noellesroles:professor")) {
+            return Component.translatable(key, ProfessorConstants.guidebookDescriptionArguments());
+        }
         // 静语者文案和当前能力数值都由 NoellesRoles 提供，独立于旧指南书的共用占位表。
         if (roleId.equals("noellesroles:muzzler")) {
             return Component.translatable(key, MuzzlerConstants.guidebookDescriptionArguments());
