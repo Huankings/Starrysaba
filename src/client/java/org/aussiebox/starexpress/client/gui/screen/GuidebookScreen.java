@@ -29,6 +29,7 @@ import org.agmas.noellesroles.modifiers.allergic.AllergicConstants;
 import org.agmas.noellesroles.roles.muzzler.MuzzlerConstants;
 import org.agmas.noellesroles.roles.professor.ProfessorConstants;
 import org.agmas.noellesroles.roles.necromancer.NecromancerConstants;
+import org.agmas.noellesroles.roles.pikachu.PikachuConstants;
 import org.agmas.noellesroles.roles.starstruck.StarstruckConstants;
 import org.aussiebox.starexpress.StarryExpress;
 import org.aussiebox.starexpress.util.RoleInfo;
@@ -306,6 +307,10 @@ public class GuidebookScreen extends BaseOwoScreen<FlowLayout> {
         // 静语者文案和当前能力数值都由 NoellesRoles 提供，独立于旧指南书的共用占位表。
         if (roleId.equals("noellesroles:muzzler")) {
             return Component.translatable(key, MuzzlerConstants.guidebookDescriptionArguments());
+        }
+        // 皮卡丘按独立的索引读取 NoellesRoles 当前技能名称和数值。
+        if (roleId.equals("noellesroles:pikachu")) {
+            return Component.translatable(key, PikachuConstants.guidebookDescriptionArguments());
         }
         return Component.translatable(key,
                 Component.translatable("guidebook.parameter.setting"),
