@@ -30,6 +30,8 @@ import org.agmas.noellesroles.roles.muzzler.MuzzlerConstants;
 import org.agmas.noellesroles.roles.professor.ProfessorConstants;
 import org.agmas.noellesroles.roles.necromancer.NecromancerConstants;
 import org.agmas.noellesroles.roles.pikachu.PikachuConstants;
+import org.agmas.noellesroles.roles.detective.DetectiveConstants;
+import org.agmas.noellesroles.roles.prophet.ProphetConstants;
 import org.agmas.noellesroles.roles.starstruck.StarstruckConstants;
 import org.aussiebox.starexpress.StarryExpress;
 import org.aussiebox.starexpress.util.RoleInfo;
@@ -300,6 +302,13 @@ public class GuidebookScreen extends BaseOwoScreen<FlowLayout> {
 
     private static Component createRoleDescription(String roleId) {
         String key = "guidebook.role.description." + roleId;
+        // 侦探和先知的距离、金币与时间由 NoellesRoles 的玩法常量提供。
+        if (roleId.equals("noellesroles:detective")) {
+            return Component.translatable(key, DetectiveConstants.guidebookDescriptionArguments());
+        }
+        if (roleId.equals("noellesroles:prophet")) {
+            return Component.translatable(key, ProphetConstants.guidebookDescriptionArguments());
+        }
         // 教授时长、距离和冷却与 NoellesRoles 的实际玩法配置保持一致。
         if (roleId.equals("noellesroles:professor")) {
             return Component.translatable(key, ProfessorConstants.guidebookDescriptionArguments());
