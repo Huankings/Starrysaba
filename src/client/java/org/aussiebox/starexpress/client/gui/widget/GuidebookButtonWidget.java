@@ -3,30 +3,41 @@ package org.aussiebox.starexpress.client.gui.widget;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.Items;
+import net.minecraft.resources.ResourceLocation;
 import org.aussiebox.starexpress.StarryExpress;
 import org.aussiebox.starexpress.client.gui.screen.GuidebookScreen;
 import org.jetbrains.annotations.NotNull;
 
 public class GuidebookButtonWidget extends Button {
+    private static final int ICON_SIZE = 16;
+    private static final int FRAME_SIZE = 30;
+    private static final int FRAME_INSET = (FRAME_SIZE - ICON_SIZE) / 2;
+    private static final int HIGHLIGHT_COLOR = 0x45E7ACDC;
+    private static final ResourceLocation FRAME = StarryExpress.id("gui/guidebook_slot");
+    private static final ResourceLocation BOOK = StarryExpress.id("gui/guidebook_book");
+    private static final Component OPEN_GUIDEBOOK = Component.translatable("guidebook.tooltip.open");
+
     public GuidebookButtonWidget(int x, int y) {
-        super(x, y, 16, 16, Component.empty(), button -> Minecraft.getInstance().setScreen(new GuidebookScreen()), DEFAULT_NARRATION);
+        super(x, y, ICON_SIZE, ICON_SIZE, OPEN_GUIDEBOOK,
+                button -> Minecraft.getInstance().setScreen(new GuidebookScreen()), DEFAULT_NARRATION);
     }
 
+    @Override
     protected void renderWidget(@NotNull GuiGraphics context, int mouseX, int mouseY, float delta) {
-            super.renderWidget(context, mouseX, mouseY, delta);
-            context.blitSprite(StarryExpress.id("gui/guidebook_slot"), this.getX() - 7, this.getY() - 7, 30, 30);
-            context.renderItem(Items.KNOWLEDGE_BOOK.getDefaultInstance(), this.getX(), this.getY());
-            if (this.isHovered()) {
-                this.drawShopSlotHighlight(context, this.getX(), this.getY(), 0);
-                context.renderTooltip(Minecraft.getInstance().font, Component.translatable("guidebook.tooltip.open"), Minecraft.getInstance().font.width(Component.translatable("guidebook.tooltip.open")) / 2 - 10, this.getY() + 16);
-            }
-    }
+        int x = this.getX();
+        int y = this.getY();
 
-    private void drawShopSlotHighlight(GuiGraphics context, int x, int y, int z) {
-        int color = 0x495CFA86;
-        context.fillGradient(RenderType.guiOverlay(), x, y, x + 16, y + 16, color, color, z);
+        // 30×30 贴图从点击区向外延伸 7 像素。书图标和高亮共用中心的 16×16 内格。
+        context.blitSprite(FRAME, x - FRAME_INSET, y - FRAME_INSET, FRAME_SIZE, FRAME_SIZE);
+        if (this.active && this.isHoveredOrFocused()) {
+            context.fill(x, y, x + ICON_SIZE, y + ICON_SIZE, HIGHLIGHT_COLOR);
+        }
+        context.blitSprite(BOOK, x, y, ICON_SIZE, ICON_SIZE);
+
+        if (this.isHovered()) {
+            var font = Minecraft.getInstance().font;
+            context.renderTooltip(font, OPEN_GUIDEBOOK, font.width(OPEN_GUIDEBOOK) / 2 - 10, y + ICON_SIZE);
+        }
     }
 }
